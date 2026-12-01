@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Repeater Studio — Instant 100x Multiplier</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen font-sans antialiased transition-colors duration-300 bg-gradient-to-br from-slate-50 via-indigo-50/40 to-purple-50/40 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950/30 text-slate-800 dark:text-slate-100 selection:bg-indigo-500 selection:text-white">
+
+  <!-- Main App Wrapper -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col min-h-screen">
+    
+    <!-- Header Navigation -->
+    <header class="flex items-center justify-between mb-8 sm:mb-10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25">
+          <i data-lucide="repeat" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300">
+            Text Repeater
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Instant 100x text multiplication &amp; formatting
+          </p>
+        </div>
+      </div>
+
+      <!-- Theme Toggle Button -->
+      <button 
+        id="themeToggle" 
+        aria-label="Toggle Dark Mode"
+        class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 dark:hover:border-indigo-700 shadow-sm transition-all duration-200 active:scale-95"
+      >
+        <i data-lucide="moon" id="moonIcon" class="w-5 h-5 block dark:hidden"></i>
+        <i data-lucide="sun" id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+      </button>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 flex-grow">
+      
+      <!-- Left Column: Input & Controls (5 cols on lg) -->
+      <section class="lg:col-span-5 flex flex-col gap-5">
+        <div class="p-5 sm:p-6 rounded-3xl bg-white/85 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/70 dark:border-slate-800/80 shadow-xl shadow-slate-200/40 dark:shadow-none flex flex-col gap-5">
+          
+          <!-- Input Label & Quick Clear -->
+          <div class="flex items-center justify-between">
+            <label for="sourceText" class="text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+              <i data-lucide="pen-line" class="w-4 h-4 text-indigo-500"></i>
+              Your Sentence
+            </label>
+            <button 
+              id="clearBtn" 
+              type="button"
+              class="text-xs font-medium text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+            >
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              Clear
+            </button>
+          </div>
+
+          <!-- Textarea Input -->
+          <div class="relative">
+            <textarea 
+              id="sourceText" 
+              rows="4"
+              placeholder="Type or paste your sentence here... (e.g., I will focus on my goals today!)"
+              class="w-full rounded-2xl p-4 text-sm sm:text-base bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Configuration Controls -->
+          <div class="space-y-4 pt-1">
+            <!-- Repetition Count Control -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="repeatCount" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Repetitions
+                </label>
+                <!-- Quick Preset Chips -->
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-preset="10" class="preset-btn text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 hover:text-indigo-600 dark:hover:text-indigo-300 transition">10x</button>
+                  <button type="button" data-preset="50" class="preset-btn text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 hover:text-indigo-600 dark:hover:text-indigo-300 transition">50x</button>
+                  <button type="button" data-preset="100" class="preset-btn text-xs px-2 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-semibold transition">100x</button>
+                  <button type="button" data-preset="500" class="preset-btn text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 hover:text-indigo-600 dark:hover:text-indigo-300 transition">500x</button>
+                </div>
+              </div>
+              
+              <div class="relative flex items-center">
+                <input 
+                  type="number" 
+                  id="repeatCount" 
+                  value="100" 
+                  min="1" 
+                  max="10000"
+                  class="w-full rounded-xl px-3.5 py-2.5 text-sm font-medium bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all"
+                />
+                <span class="absolute right-3.5 text-xs font-medium text-slate-400 pointer-events-none">times</span>
+              </div>
+            </div>
+
+            <!-- Separator Control -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                Separator
+              </label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2" id="separatorGroup">
+                <button type="button" data-sep="newline" class="sep-btn active flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-medium border transition-all bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-500/20">
+                  New Line
+                </button>
+                <button type="button" data-sep="space" class="sep-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-medium border transition-all bg-slate-50 dark:bg-slate-950/60 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700">
+                  Space
+                </button>
+                <button type="button" data-sep="comma" class="sep-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-medium border transition-all bg-slate-50 dark:bg-slate-950/60 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700">
+                  Comma
+                </button>
+                <button type="button" data-sep="none" class="sep-btn flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-medium border transition-all bg-slate-50 dark:bg-slate-950/60 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700">
+                  None
+                </button>
+              </div>
+            </div>
+
+            <!-- Optional Index Numbering Toggle -->
+            <div class="pt-1 flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-600 dark:text-slate-300">Add line numbering (1. 2. 3...)</span>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="addNumbering" class="sr-only peer">
+                <div class="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-slate-600 peer-checked:bg-indigo-600"></div>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Right Column: Live Repeated Output & Copy Action (7 cols on lg) -->
+      <section class="lg:col-span-7 flex flex-col">
+        <div class="p-5 sm:p-6 rounded-3xl bg-white/85 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/70 dark:border-slate-800/80 shadow-xl shadow-slate-200/40 dark:shadow-none flex flex-col h-full min-h-[380px] sm:min-h-[440px]">
+          
+          <!-- Output Top Bar: Title + Prominent Copy Button -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <h2 class="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                Repeated Output
+              </h2>
+              <span id="badgeCount" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-800/50">
+                100x
+              </span>
+            </div>
+
+            <!-- Primary One-Click Copy Button -->
+            <button 
+              id="copyBtn" 
+              type="button"
+              disabled
+              class="group relative inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 dark:disabled:text-slate-600 disabled:cursor-not-allowed shadow-md shadow-indigo-500/20 hover:shadow-lg hover:shadow-indigo-500/30 disabled:shadow-none transition-all duration-200 active:scale-95"
+            >
+              <i data-lucide="copy" id="copyIcon" class="w-4 h-4 transition-transform group-hover:scale-110"></i>
+              <i data-lucide="check" id="checkIcon" class="w-4 h-4 hidden"></i>
+              <span id="copyBtnText">Copy Result</span>
+            </button>
+          </div>
+
+          <!-- Scrollable Output Box -->
+          <div class="relative flex-grow my-4 rounded-2xl bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800/90 overflow-hidden flex flex-col">
+            <!-- Empty State Placeholder -->
+            <div id="emptyState" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+              <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-slate-400 dark:text-slate-600 mb-3">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Your repeated text will appear here</p>
+              <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Start typing on the left to automatically repeat 100 times</p>
+            </div>
+
+            <!-- Generated Textarea (Read-Only for clean scrolling & native selection) -->
+            <textarea 
+              id="outputText" 
+              readonly
+              aria-label="Repeated text output"
+              class="w-full h-full flex-grow p-4 bg-transparent font-mono text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200 focus:outline-none resize-none overflow-y-auto"
+            ></textarea>
+          </div>
+
+          <!-- Live Stats Footer -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-4">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="type" class="w-3.5 h-3.5 text-slate-400"></i>
+                <strong id="charCount" class="font-semibold text-slate-700 dark:text-slate-200">0</strong> characters
+              </span>
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="align-left" class="w-3.5 h-3.5 text-slate-400"></i>
+                <strong id="wordCount" class="font-semibold text-slate-700 dark:text-slate-200">0</strong> words
+              </span>
+            </div>
+            <span class="text-[11px] text-slate-400 dark:text-slate-500">
+              Auto-updates as you type
+            </span>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Subtle Floating Toast Notification -->
+  <div 
+    id="toast" 
+    role="status" 
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300"
+  >
+    <div class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center">
+      <i data-lucide="check" class="w-3.5 h-3.5"></i>
+    </div>
+    <span id="toastMessage">Copied 100 repetitions to clipboard!</span>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // DOM Elements
+    const sourceText = document.getElementById('sourceText');
+    const repeatCountInput = document.getElementById('repeatCount');
+    const outputText = document.getElementById('outputText');
+    const emptyState = document.getElementById('emptyState');
+    const copyBtn = document.getElementById('copyBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
+    const copyIcon = document.getElementById('copyIcon');
+    const checkIcon = document.getElementById('checkIcon');
+    const clearBtn = document.getElementById('clearBtn');
+    const charCountEl = document.getElementById('charCount');
+    const wordCountEl = document.getElementById('wordCount');
+    const badgeCountEl = document.getElementById('badgeCount');
+    const addNumberingCheckbox = document.getElementById('addNumbering');
+    const separatorButtons = document.querySelectorAll('.sep-btn');
+    const presetButtons = document.querySelectorAll('.preset-btn');
+    const themeToggle = document.getElementById('themeToggle');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+
+    // Application State
+    let currentSeparator = 'newline';
+    let copyTimeout = null;
+    let toastTimeout = null;
+
+    // Separator mapping
+    const separators = {
+      newline: '\n',
+      space: ' ',
+      comma: ', ',
+      none: ''
+    };
+
+    /**
+     * Core function to repeat text and update UI stats
+     */
+    function generateRepeatedText() {
+      try {
+        const rawText = sourceText.value;
+        let count = parseInt(repeatCountInput.value, 10);
+
+        // Validate and clamp count safely
+        if (isNaN(count) || count < 1) count = 1;
+        if (count > 10000) {
+          count = 10000;
+          repeatCountInput.value = 10000;
+        }
+
+        // Update badge
+        badgeCountEl.textContent = `${count}x`;
+
+        // Handle empty input
+        if (!rawText) {
+          outputText.value = '';
+          emptyState.classList.remove('hidden');
+          copyBtn.disabled = true;
+          updateStats('');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        copyBtn.disabled = false;
+
+        const sep = separators[currentSeparator] ?? '\n';
+        const useNumbering = addNumberingCheckbox.checked;
+
+        let result = '';
+        if (useNumbering) {
+          const items = new Array(count);
+          for (let i = 0; i < count; i++) {
+            items[i] = `${i + 1}. ${rawText}`;
+          }
+          result = items.join(sep);
+        } else {
+          // Fast array join for optimal performance
+          result = new Array(count).fill(rawText).join(sep);
+        }
+
+        outputText.value = result;
+        updateStats(result);
+      } catch (err) {
+        console.error('Error generating repeated text:', err);
+      }
+    }
+
+    /**
+     * Updates live character and word counters
+     */
+    function updateStats(text) {
+      const chars = text.length;
+      const trimmed = text.trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+
+      charCountEl.textContent = chars.toLocaleString();
+      wordCountEl.textContent = words.toLocaleString();
+    }
+
+    /**
+     * Displays a sleek floating toast notification
+     */
+    function showToast(message) {
+      toastMessage.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    /**
+     * Copies generated output to clipboard using reliable fallback-friendly method
+     */
+    function copyToClipboard() {
+      const textToCopy = outputText.value;
+      if (!textToCopy) return;
+
+      try {
+        // Select text inside output textarea and execute copy command (works reliably inside iframes)
+        outputText.select();
+        outputText.setSelectionRange(0, textToCopy.length);
+        const successful = document.execCommand('copy');
+
+        // Deselect cleanly
+        window.getSelection()?.removeAllRanges();
+
+        if (successful) {
+          triggerCopySuccessFeedback();
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(textToCopy).then(triggerCopySuccessFeedback);
+        }
+      } catch (err) {
+        console.error('Copy failed:', err);
+        showToast('Could not copy text. Please select and copy manually.');
+      }
+    }
+
+    /**
+     * Animates the Copy button state and triggers toast
+     */
+    function triggerCopySuccessFeedback() {
+      const count = repeatCountInput.value || 100;
+
+      // Button visual feedback
+      copyBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-500');
+      copyBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+      copyIcon.classList.add('hidden');
+      checkIcon.classList.remove('hidden');
+      copyBtnText.textContent = 'Copied!';
+
+      showToast(`Copied ${count} repetitions to clipboard!`);
+
+      clearTimeout(copyTimeout);
+      copyTimeout = setTimeout(() => {
+        copyBtn.classList.add('bg-indigo-600', 'hover:bg-indigo-500');
+        copyBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+        copyIcon.classList.remove('hidden');
+        checkIcon.classList.add('hidden');
+        copyBtnText.textContent = 'Copy Result';
+      }, 2000);
+    }
+
+    // Event Listeners
+    sourceText.addEventListener('input', generateRepeatedText);
+    repeatCountInput.addEventListener('input', () => {
+      updateActivePresetHighlight();
+      generateRepeatedText();
+    });
+    addNumberingCheckbox.addEventListener('change', generateRepeatedText);
+
+    // Separator selection buttons
+    separatorButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentSeparator = btn.dataset.sep;
+        
+        // Update button active styles
+        separatorButtons.forEach(b => {
+          b.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600', 'shadow-sm', 'shadow-indigo-500/20');
+          b.classList.add('bg-slate-50', 'dark:bg-slate-950/60', 'text-slate-600', 'dark:text-slate-300', 'border-slate-200', 'dark:border-slate-800');
+        });
+        btn.classList.remove('bg-slate-50', 'dark:bg-slate-950/60', 'text-slate-600', 'dark:text-slate-300', 'border-slate-200', 'dark:border-slate-800');
+        btn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600', 'shadow-sm', 'shadow-indigo-500/20');
+
+        generateRepeatedText();
+      });
+    });
+
+    // Preset count chips
+    presetButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        repeatCountInput.value = btn.dataset.preset;
+        updateActivePresetHighlight();
+        generateRepeatedText();
+      });
+    });
+
+    function updateActivePresetHighlight() {
+      const val = repeatCountInput.value;
+      presetButtons.forEach(btn => {
+        if (btn.dataset.preset === val) {
+          btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+          btn.classList.add('bg-indigo-100', 'dark:bg-indigo-900/60', 'text-indigo-700', 'dark:text-indigo-300', 'font-semibold');
+        } else {
+          btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+          btn.classList.remove('bg-indigo-100', 'dark:bg-indigo-900/60', 'text-indigo-700', 'dark:text-indigo-300', 'font-semibold');
+        }
+      });
+    }
+
+    // Copy button click
+    copyBtn.addEventListener('click', copyToClipboard);
+
+    // Clear button click
+    clearBtn.addEventListener('click', () => {
+      sourceText.value = '';
+      sourceText.focus();
+      generateRepeatedText();
+    });
+
+    // Dark / Light Theme Management
+    function initTheme() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Initialize on load
+    initTheme();
+    sourceText.focus();
+  </script>
+</body>
+</html>
